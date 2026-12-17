@@ -75,7 +75,7 @@ export const Navbar: React.FC<{ page: 'home' | 'about' | 'projects' | 'project' 
         </button>
       </div>
 
-      <nav id="mobile-menu" aria-label="Main" hidden={!open} className="border-t border-white/15 md:hidden">
+      <nav id="mobile-menu" aria-label="Main" hidden={!open} className="border-y border-white/25 bg-night md:hidden">
         <ul className="page py-3">
           {links}
           <li>

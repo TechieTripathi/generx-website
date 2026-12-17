@@ -114,6 +114,7 @@ function createScene(canvas: HTMLCanvasElement, photo: HTMLImageElement, depth: 
 export const PointCloud: React.FC<{ photo: string; depth: string }> = ({ photo, depth }) => {
   const holder = useRef<HTMLDivElement>(null);
   const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     const box = holder.current!;
@@ -131,6 +132,8 @@ export const PointCloud: React.FC<{ photo: string; depth: string }> = ({ photo, 
         if (!scene) return setFailed(true);
 
         let frame = 0;
+        // Safari doesn't show the first frame after a canvas is created or resized, so draw a few
+        let extra = 0;
         const at = { x: 0, y: 0 };
         const to = { x: 0, y: 0 };
         const tick = () => {
@@ -138,7 +141,7 @@ export const PointCloud: React.FC<{ photo: string; depth: string }> = ({ photo, 
           at.y += (to.y - at.y) * 0.1;
           scene.draw(at.x, at.y);
           const settled = Math.abs(to.x - at.x) + Math.abs(to.y - at.y) < 0.002;
-          frame = settled ? 0 : requestAnimationFrame(tick);
+          frame = settled && extra-- <= 0 ? 0 : requestAnimationFrame(tick);
         };
         const onMove = (e: PointerEvent) => {
           if (e.pointerType !== 'mouse') return;
@@ -149,15 +152,20 @@ export const PointCloud: React.FC<{ photo: string; depth: string }> = ({ photo, 
         const observer = new ResizeObserver(() => {
           if (!box.clientWidth || !box.clientHeight) return;
           scene.resize(box.clientWidth, box.clientHeight);
-          scene.draw(at.x, at.y);
+          extra = 4;
+          frame ||= requestAnimationFrame(tick);
         });
         observer.observe(box);
+        // Phones can drop the drawing while the page is in the background: start over with a new canvas
+        const onLost = () => setAttempt((n) => n + 1);
+        canvas.addEventListener('webglcontextlost', onLost);
         const area = box.closest('section') ?? box;
         const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         if (!still) area.addEventListener('pointermove', onMove as EventListener);
         stop = () => {
           cancelAnimationFrame(frame);
           observer.disconnect();
+          canvas.removeEventListener('webglcontextlost', onLost);
           area.removeEventListener('pointermove', onMove as EventListener);
           scene.dispose();
         };
@@ -169,7 +177,7 @@ export const PointCloud: React.FC<{ photo: string; depth: string }> = ({ photo, 
       stop();
       canvas.remove();
     };
-  }, [photo, depth]);
+  }, [photo, depth, attempt]);
 
   return (
     <div ref={holder} className="absolute inset-0 bg-[#030507]">
