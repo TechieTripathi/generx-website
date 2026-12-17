@@ -26,8 +26,8 @@ function useHeroImage() {
 export const HeroSection: React.FC = () => {
   const image = useHeroImage();
   return (
-    <section id="top" className="on-night overflow-hidden bg-night text-white">
-      <div className="relative">
+    <section id="top" className="hero on-night overflow-hidden bg-night text-white">
+      <div className="hero-picture relative">
         <Seam
           key={image.photo}
           sweep
@@ -35,12 +35,12 @@ export const HeroSection: React.FC = () => {
           start={image.gap}
           handleTop={image.handle}
           label="Compare a person’s view with a machine’s view"
-          className="h-[46svh] min-h-[18rem] bg-black md:h-[min(56svh,44vw)]"
+          className="h-[36svh] min-h-[14rem] bg-black md:h-[min(56svh,44vw)]"
           person={
             <img
               src={image.photo}
               alt="A human hand and a robotic hand reaching towards each other. Dragging the seam between them turns the photo into a 3D scan."
-              className="h-full w-full object-cover"
+              className="absolute inset-0 h-full w-full object-cover"
             />
           }
           machine={<PointCloud photo={image.photo} depth={image.depth} />}
@@ -48,7 +48,7 @@ export const HeroSection: React.FC = () => {
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-b from-transparent to-night" />
       </div>
 
-      <div className="page relative pb-16 pt-6 md:pb-12 lg:pt-1">
+      <div className="page relative w-full pb-12 pt-6 md:pb-10 lg:pt-1">
         <h1 tabIndex={-1} className="title-hero">
           Intelligence, built into the physical world
         </h1>

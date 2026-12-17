@@ -5,7 +5,7 @@ import { stageNames, type Stage } from '../data/projects';
 export const StageMark: React.FC<{ stage: Stage; className?: string }> = ({ stage, className = '' }) => {
   const at = stageNames.indexOf(stage);
   return (
-    <svg aria-hidden viewBox="0 0 52 12" width={52} height={12} className={`inline-block shrink-0 ${className}`}>
+    <svg aria-hidden viewBox="0 0 52 12" className={`inline-block h-3 w-[3.25rem] shrink-0 ${className}`}>
       <path d="M6 6H46" stroke="currentColor" strokeWidth={2} opacity={0.35} />
       <path d={`M6 6H${6 + at * 20}`} stroke="currentColor" strokeWidth={2} />
       {stageNames.map((name, i) => (

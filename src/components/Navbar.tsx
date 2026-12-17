@@ -70,7 +70,7 @@ export const Navbar: React.FC<{ page: 'home' | 'about' | 'projects' | 'project' 
           onClick={() => setOpen((v) => !v)}
           className="-mr-3 flex h-12 items-center gap-2 px-3 text-base md:hidden"
         >
-          {open ? <CloseIcon size={20} aria-hidden /> : <Menu size={20} aria-hidden />}
+          {open ? <CloseIcon className="size-5" aria-hidden /> : <Menu className="size-5" aria-hidden />}
           {open ? 'Close' : 'Menu'}
         </button>
       </div>

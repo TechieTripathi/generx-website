@@ -81,6 +81,8 @@ function createScene(canvas: HTMLCanvasElement, photo: HTMLImageElement, depth: 
   return {
     resize(width: number, height: number) {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      // Dots scale with the page, so a large screen gets bigger dots rather than many more of them
+      const unit = parseFloat(getComputedStyle(document.documentElement).fontSize) / 16;
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
       gl.viewport(0, 0, canvas.width, canvas.height);
@@ -90,14 +92,14 @@ function createScene(canvas: HTMLCanvasElement, photo: HTMLImageElement, depth: 
       const points: number[] = [];
       // Rows further apart than columns, like the lines of a scanner,
       // and a little past the edges, so tilting never uncovers a gap
-      const spare = 30;
-      for (let y = (h - height) / 2 - spare; y < (h + height) / 2 + spare; y += 4.25)
-        for (let x = (w - width) / 2 - spare; x < (w + width) / 2 + spare; x += 2.75) points.push(x / w, y / h);
+      const spare = 30 * unit;
+      for (let y = (h - height) / 2 - spare; y < (h + height) / 2 + spare; y += 4.25 * unit)
+        for (let x = (w - width) / 2 - spare; x < (w + width) / 2 + spare; x += 2.75 * unit) points.push(x / w, y / h);
       count = points.length / 2;
       gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(points), gl.STATIC_DRAW);
       gl.uniform2f(uniform('canvas'), width, height);
       gl.uniform2f(uniform('image'), w, h);
-      gl.uniform1f(uniform('dpr'), dpr);
+      gl.uniform1f(uniform('dpr'), dpr * unit);
     },
     draw(x: number, y: number) {
       gl.uniform2f(uniform('tilt'), x, y);

@@ -17,6 +17,14 @@
 
 @layer base {
   html {
+    /*
+     * Every size on the site is in rem, so this one line scales all of it.
+     * Up to about 1440px wide it is the visitor's normal text size. Beyond that
+     * it grows with the window, limited by its height, so a large monitor or a
+     * zoomed-out browser shows the same layout instead of a small one. It never
+     * goes below 100%, so zooming in still makes everything bigger.
+     */
+    font-size: clamp(100%, min(40% + 0.667vw, 2.05vh), 200%);
     /* Keeps headings clear of the fixed header when jumping to a section */
     scroll-padding-top: 5.5rem;
   }
@@ -65,11 +73,28 @@
   }
   /* Headlines use the wide cut of the font, so the shape of the letters does the work */
   .title-hero {
-    font-size: clamp(2.375rem, 5.9vw, 5.25rem);
+    font-size: clamp(2.375rem, min(5.9vw, 11svh), 5.25rem);
     font-stretch: 118%;
     font-weight: 600;
     line-height: 1;
     letter-spacing: -0.022em;
+  }
+  /* On landscape screens the hero fills the first view: the picture takes whatever height the text leaves */
+  @media (min-width: 768px) and (min-aspect-ratio: 4/3) {
+    .hero {
+      display: flex;
+      min-height: calc(100svh - 4rem);
+      flex-direction: column;
+    }
+    .hero-picture {
+      display: flex;
+      flex: 1 0 11rem;
+    }
+    .hero-picture .seam {
+      height: auto;
+      min-height: 0;
+      flex: 1;
+    }
   }
   .title-xl {
     font-size: clamp(2.375rem, 5.4vw, 4.75rem);

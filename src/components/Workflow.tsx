@@ -13,7 +13,7 @@ const HEIGHT = 80;
  * machine is working and drops to the lower lane when a person takes over.
  */
 const Strand: React.FC<{ steps: MethodStep[] }> = ({ steps }) => (
-  <div aria-hidden className="relative mb-5 hidden md:block" style={{ height: HEIGHT }}>
+  <div aria-hidden className="relative mb-5 hidden h-20 md:block">
     <svg viewBox={`0 0 ${steps.length * 100} ${HEIGHT}`} preserveAspectRatio="none" className="h-full w-full overflow-visible" fill="none">
       {Object.values(actor).map((a) => (
         <path key={a.label} d={`M0 ${a.lane}H${steps.length * 100}`} stroke="#C3CAD0" strokeDasharray="2 6" strokeWidth={1.5} vectorEffect="non-scaling-stroke" />
@@ -39,7 +39,7 @@ const Strand: React.FC<{ steps: MethodStep[] }> = ({ steps }) => (
         className={`absolute size-[1.125rem] -translate-y-1/2 rounded-full border-4 border-silver ring-2 ${
           step.by === 'machine' ? 'bg-machine ring-machine' : 'bg-person ring-person'
         }`}
-        style={{ left: `${(i / steps.length) * 100}%`, top: actor[step.by].lane }}
+        style={{ left: `${(i / steps.length) * 100}%`, top: `${(actor[step.by].lane / HEIGHT) * 100}%` }}
       />
     ))}
   </div>

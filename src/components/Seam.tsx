@@ -88,7 +88,7 @@ export const Seam: React.FC<SeamProps> = ({
       />
       <div className="seam-line" aria-hidden>
         <span className="seam-handle" style={{ top: handleTop }}>
-          <svg viewBox="0 0 24 24" width={22} height={22} fill="none" stroke="currentColor" strokeWidth={2.25} strokeLinecap="round" strokeLinejoin="round">
+          <svg viewBox="0 0 24 24" className="size-[1.375rem]" fill="none" stroke="currentColor" strokeWidth={2.25} strokeLinecap="round" strokeLinejoin="round">
             <path d="m8 7-5 5 5 5M16 7l5 5-5 5" />
           </svg>
         </span>
