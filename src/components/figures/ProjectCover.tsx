@@ -7,7 +7,7 @@ import { RankDots } from './RankDots';
 import density from '../../images/projects/garura-density.webp';
 import reader from '../../images/projects/reader-desk.webp';
 import methane from '../../images/projects/methane-map.webp';
-import scrap from '../../images/projects/scrap-top-1.webp';
+import waste from '../../images/projects/waste-labelled.webp';
 import firstAid from '../../images/projects/first-aid-box.webp';
 
 const Photo: React.FC<{ src: string; className?: string }> = ({ src, className = '' }) => (
@@ -21,7 +21,7 @@ const covers: Record<string, React.ReactNode> = {
   'package-dimensions': <DepthSplit />,
   'hospital-ocr': <Photo src={reader} />,
   'methane-monitoring': <Photo src={methane} />,
-  'scrap-detection': <Photo src={scrap} />,
+  'waste-identification': <Photo src={waste} />,
   'first-aid-box': <Photo src={firstAid} />,
   'histo-ai': <KnowledgeGraph />,
   'story-similarity': <RankDots />,

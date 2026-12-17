@@ -8,10 +8,7 @@ import readerScreen from '../../images/projects/reader-screen.webp';
 import readerDesk from '../../images/projects/reader-desk.webp';
 import firstAid from '../../images/projects/first-aid-box.webp';
 import firstAidFlow from '../../images/projects/first-aid-flow.webp';
-import scrapTop1 from '../../images/projects/scrap-top-1.webp';
-import scrapTop2 from '../../images/projects/scrap-top-2.webp';
-import scrapLeft from '../../images/projects/scrap-left.webp';
-import scrapInline from '../../images/projects/scrap-inline.webp';
+import wasteLabelled from '../../images/projects/waste-labelled.webp';
 import layers from '../../images/projects/garura-layers.webp';
 import methane from '../../images/projects/methane-map.webp';
 import { DepthSeam } from './DepthSeam';
@@ -21,6 +18,7 @@ import { Figure } from './Figure';
 import { HazriPhones } from './HazriPhones';
 import { KnowledgeGraph } from './KnowledgeGraph';
 import { ThresholdChart } from './ThresholdChart';
+import { WasteSeam } from './WasteSeam';
 
 export const P: React.FC<{ children: React.ReactNode }> = ({ children }) => <p className="max-w-prose">{children}</p>;
 
@@ -467,73 +465,51 @@ const StoryResults: React.FC = () => (
   </>
 );
 
-/* ── Steel scrap ────────────────────────────────────────────────────── */
+/* ── Waste identification ───────────────────────────────────────────── */
 
-// The same colours as the boxes in the pictures.
-const groups = [
-  ['#7CC0EE', 'Ferrous scrap'],
-  ['#F0B45E', 'Non-ferrous metal'],
-  ['#FF8FA3', 'Non-metal waste'],
+// The same colours as the outlines in the picture.
+const wasteTypes: [string, string, number][] = [
+  ['#7CC0EE', 'Plastic bottle', 2],
+  ['#5EE0C0', 'Plastic bag', 4],
+  ['#B9A0FF', 'Clear plastic', 6],
+  ['#FF8FA3', 'Garbage bag', 2],
+  ['#F0B45E', 'Food packaging', 6],
+  ['#FFE066', 'Metal can', 2],
+  ['#DDB088', 'Cardboard', 5],
+  ['#FFFFFF', 'Paper', 3],
 ];
 
-const views = [
-  {
-    src: scrapTop1,
-    title: 'Top camera: mixed scrap',
-    counts: [12, 2, 5],
-    text: 'The overhead camera sees the full width of the belt. The model identified 19 objects in this frame. Each one is marked with its name and a confidence score.',
-    alt: 'Belt seen from above, with boxes around plates, pipes, gears, rebar, a can, a copper bar, bottles, tyres and wood.',
-  },
-  {
-    src: scrapTop2,
-    title: 'Top camera: separating metals from waste',
-    counts: [10, 5, 5],
-    text: 'A second batch of 20 objects, with copper and aluminium mixed in with the steel. The model separates them from the steel, and from plastic, rubber and wood.',
-    alt: 'A second batch from above, with three copper bars and two aluminium cans among steel parts, bottles, a tyre and wood.',
-  },
-  {
-    src: scrapLeft,
-    title: 'Left camera: side view',
-    counts: [11, 2, 5],
-    text: 'An angled view shows height and shape, which are harder to judge from above. The model identified 18 objects here, including several that partly hide one another.',
-    alt: 'Belt seen from the side at an angle, with boxes around overlapping steel parts, a copper coil, a can, bottles, tyres and wood.',
-  },
-  {
-    src: scrapInline,
-    title: 'Inline camera: view along the belt',
-    counts: [9, 1, 5],
-    text: 'This is the same batch as the left camera from another direction, with 15 objects identified. Three items the left camera sees are outside this view, which is why more than one camera helps.',
-    alt: 'Belt seen along its length, with boxes around steel parts, a can, bottles, tyres and wood.',
-  },
-];
-
-const ScrapResults: React.FC = () => (
+const WasteResults: React.FC = () => (
   <>
     <P>
-      We ran the model on simulated scenes from three camera positions. The boxes, names and scores below are its own
-      output. We have not measured its accuracy on real scrap yet.
+      This project is at the concept stage, so there are no results from a real conveyor yet. To show the idea, we ran an
+      existing vision model on one AI-generated scene. It labelled 30 of the 31 objects and missed the cloth.
     </P>
-    {views.map((v, i) => (
-      <div key={v.src} className="mt-12">
-        <h3 className="title-md">{v.title}</h3>
-        <ul className="mt-2 flex flex-wrap gap-x-6 gap-y-1 text-[0.9375rem]">
-          {groups.map(([colour, name], g) => (
-            <li key={name} className="flex items-center gap-2">
-              <span aria-hidden className="size-3" style={{ background: colour }} />
-              {name} <span className="font-semibold">{v.counts[g]}</span>
-            </li>
-          ))}
-        </ul>
-        <Figure n={i + 2} caption={v.text}>
-          <Screen src={v.src} width={1800} height={1012} alt={v.alt} />
-        </Figure>
-      </div>
-    ))}
+    <Figure n={2} caption="The proposed top camera view, and the same view with each object outlined, named and scored. Drag the seam to compare them. AI-generated scene, labelled by the SAM 3 vision model.">
+      <WasteSeam />
+      <p className="mt-3">
+        <a href={wasteLabelled} target="_blank" rel="noreferrer" className="link">
+          Open the labelled view at full size
+        </a>
+      </p>
+    </Figure>
+    <h3 className="title-md mt-12">What the model counted</h3>
+    <ul className="mt-5 grid max-w-3xl grid-cols-2 gap-x-8 sm:grid-cols-4">
+      {wasteTypes.map(([colour, name, count]) => (
+        <li key={name} className="border-t border-line py-3.5">
+          <span className="title-lg block">{count}</span>
+          <span className="mt-1.5 flex items-center gap-2 text-[0.9375rem]">
+            <span aria-hidden className="size-3 shrink-0 ring-1 ring-slate/40" style={{ background: colour }} />
+            {name}
+          </span>
+        </li>
+      ))}
+    </ul>
   </>
 );
 
 export const projectResults: Record<string, React.FC> = {
-  'scrap-detection': ScrapResults,
+  'waste-identification': WasteResults,
   hazri: HazriResults,
   'histo-ai': HistoResults,
   'story-similarity': StoryResults,

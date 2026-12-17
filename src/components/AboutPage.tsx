@@ -27,9 +27,9 @@ const fields = [
     projectIds: ['first-aid-box', 'hospital-ocr'],
   },
   {
-    name: 'Steel and manufacturing',
-    body: 'Finding copper, plastic and other unwanted items in scrap before it is melted.',
-    projectIds: ['scrap-detection'],
+    name: 'Waste and recycling',
+    body: 'Recovering metal, cardboard, paper and plastic that could otherwise go to landfill.',
+    projectIds: ['waste-identification'],
   },
   {
     name: 'Environment',

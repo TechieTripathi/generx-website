@@ -7,7 +7,7 @@ const featured = ['face-recognition', 'garura-ai'];
 /** Shown in the language AI part below the pairs. */
 const story = 'story-similarity';
 /** Fills a whole row after the first pair, so the pairs stay even. */
-const wide = 'scrap-detection';
+const wide = 'waste-identification';
 
 // Wide and narrow pictures swap sides from one row to the next, at a shared height.
 const spans = ['md:col-span-5', 'md:col-span-7', 'md:col-span-7', 'md:col-span-5'];

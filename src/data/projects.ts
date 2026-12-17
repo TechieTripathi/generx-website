@@ -7,7 +7,7 @@
  */
 
 export type AreaId = 'healthcare' | 'biosensing' | 'computer-vision' | 'smart-environments' | 'language-ai';
-export type Stage = 'Design' | 'Experiment' | 'Prototype' | 'Released';
+export type Stage = 'Concept' | 'Experiment' | 'Prototype' | 'Released';
 export type Actor = 'machine' | 'person';
 
 export interface MethodStep {
@@ -54,7 +54,7 @@ export interface Project {
 }
 
 const allStages: { name: Stage; meaning: string }[] = [
-  { name: 'Design', meaning: 'Defined and checked on paper or in the lab. The device is still being built.' },
+  { name: 'Concept', meaning: 'Planned, with a demonstration of the idea. The system is not built yet.' },
   { name: 'Experiment', meaning: 'Tested at small scale to learn whether the method works.' },
   { name: 'Prototype', meaning: 'Works end to end. Not yet validated for everyday use.' },
   { name: 'Released', meaning: 'Available to the people it was made for.' },
@@ -253,45 +253,47 @@ const allProjects: Project[] = [
     imageCredit: 'Demonstration on public broadcast footage of the 2021 Haridwar Kumbh.',
   },
   {
-    id: 'scrap-detection',
-    title: 'Steel scrap detection',
-    summary: 'Identifies objects on a scrap conveyor and separates steel from other metals and waste.',
+    id: 'waste-identification',
+    title: 'AI waste identification',
+    summary:
+      'Identifies and classifies mixed waste on a conveyor belt, so more metal and recyclable material can be recovered.',
     areas: ['computer-vision'],
-    stage: 'Experiment',
-    stageNote: 'Run on simulated conveyor scenes',
-    finding: 'Marked 15 to 20 objects in each of four simulated views. No accuracy figure on real scrap yet.',
+    stage: 'Concept',
+    stageNote: 'Demonstrated on an AI-generated scene. Not yet trained on real waste.',
+    finding: 'An existing vision model labelled 30 of 31 objects in one AI-generated scene. No results on real waste yet.',
     facts: [
-      { label: 'Input', value: 'Images from cameras above, beside and along the belt' },
-      { label: 'Output', value: 'Each object’s name, group and confidence score' },
-      { label: 'Groups', value: 'Ferrous scrap, non-ferrous metal and non-metal waste' },
-      { label: 'Objects', value: '13 kinds in these scenes, from rebar and pipe to copper and tyres' },
+      { label: 'Input', value: 'Images from a camera directly above a straight conveyor' },
+      { label: 'Output', value: 'Each object’s outline, type and confidence score' },
+      { label: 'Types in the demonstration', value: 'Metal cans, cardboard, paper, food packaging and four kinds of plastic' },
+      { label: 'For', value: 'Waste sorting and recycling plants' },
     ],
     problem:
-      'Copper, aluminium, plastic and rubber can arrive mixed in with steel scrap. Removing them before melting helps protect steel quality.',
+      'Metal cans, cardboard, paper and plastic often arrive mixed with general garbage. Sorting them by hand is slow and inconsistent, and it exposes workers to sharp and unhygienic material. As a result, useful materials can be lost to landfill instead of being recycled.',
     approach:
-      'Cameras look at the belt from above, from the side and along its length. A detection model marks each object with its name, its group and a confidence score.',
+      'A camera mounted directly above the belt captures the waste as it passes. An AI model outlines each object, names its type and gives a confidence score. The results can be used to count materials, guide workers or direct automatic sorting equipment.',
     objectives: [
-      'Identify each object on the belt, not only the metal.',
-      'Separate ferrous scrap from non-ferrous metal and non-metal waste.',
-      'Use more than one view, so an item hidden from one camera can be seen by another.',
+      'Recover more metal and recyclable material.',
+      'Reduce manual handling of sharp and unhygienic waste.',
+      'Give plant operators a digital record of what passes along the line.',
     ],
-    methodIntro: 'The same steps run on the image from each camera.',
+    methodIntro: 'This is how the proposed system is meant to work.',
     method: [
-      { title: 'Capture', detail: 'Cameras view the belt from three directions.', by: 'machine' },
-      { title: 'Detect', detail: 'The model draws a box around each object.', by: 'machine' },
-      { title: 'Name', detail: 'It names the object and gives a confidence score.', by: 'machine' },
-      { title: 'Group', detail: 'Objects are counted as ferrous, non-ferrous or non-metal.', by: 'machine' },
+      { title: 'Capture', detail: 'A camera above the belt takes the image.', by: 'machine' },
+      { title: 'Outline', detail: 'The model traces the shape of each object.', by: 'machine' },
+      { title: 'Classify', detail: 'It names the type and gives a confidence score.', by: 'machine' },
+      { title: 'Sort', detail: 'Workers or sorting equipment use the result to separate materials.', by: 'person' },
     ],
-    contributions: ['One model that handles steel, other metals and waste from several camera angles.'],
+    contributions: ['A single overhead view that can count materials, guide workers or direct sorting equipment.'],
     limits: [
-      'The scenes are simulated. Real scrap is dirtier, more crowded and more varied.',
+      'The scene is AI-generated. Real waste is dirtier, more crowded and more varied.',
+      'The demonstration uses an existing vision model. Our own system has not been trained yet.',
+      'The model did not label the cloth, and it called some crushed bottles “clear plastic”.',
       'A confidence score shows how sure the model is, not how often it is right.',
-      'We have no accuracy figure on real scrap to report yet.',
     ],
-    next: ['Test on footage from a working scrap line, and count what the model finds, misses and mislabels.'],
-    data: ['The images show simulated scenes. The boxes, names and scores are the output of our trained model.'],
+    next: ['Run a pilot on a working conveyor line, to train the system on real waste and measure its accuracy and speed.'],
+    data: ['Both images show the same AI-generated scene. The outlines, names and scores come from the SAM 3 vision model.'],
     publications: [],
-    imageCredit: 'Simulated conveyor scene. Boxes, names and scores are the model’s output.',
+    imageCredit: 'AI-generated scene. Labels by SAM 3, an existing vision model.',
   },
   {
     id: 'first-aid-box',
