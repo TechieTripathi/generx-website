@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { getProject, projects } from '../data/projects';
+import { briefs, getProject, projects } from '../data/projects';
 
 const EMAIL = 'hello@generx.in';
 const GENERAL = 'General enquiry';
@@ -51,7 +51,7 @@ export const ContactSection: React.FC<{ projectId?: string }> = ({ projectId }) 
             <select id="contact-topic" value={topic} onChange={(e) => setTopic(e.target.value)} className="field">
               <option>{GENERAL}</option>
               <option>Research collaboration</option>
-              {projects.map((p) => (
+              {[...projects, ...briefs].map((p) => (
                 <option key={p.id}>{p.title}</option>
               ))}
             </select>

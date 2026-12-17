@@ -7,10 +7,19 @@ import command from '../../images/projects/garura-command.webp';
 import readerScreen from '../../images/projects/reader-screen.webp';
 import readerDesk from '../../images/projects/reader-desk.webp';
 import firstAid from '../../images/projects/first-aid-box.webp';
+import firstAidFlow from '../../images/projects/first-aid-flow.webp';
+import scrapTop1 from '../../images/projects/scrap-top-1.webp';
+import scrapTop2 from '../../images/projects/scrap-top-2.webp';
+import scrapLeft from '../../images/projects/scrap-left.webp';
+import scrapInline from '../../images/projects/scrap-inline.webp';
 import layers from '../../images/projects/garura-layers.webp';
 import methane from '../../images/projects/methane-map.webp';
 import { DepthSeam } from './DepthSeam';
+import type { MethodStep } from '../../data/projects';
+import { Workflow } from '../Workflow';
 import { Figure } from './Figure';
+import { HazriPhones } from './HazriPhones';
+import { KnowledgeGraph } from './KnowledgeGraph';
 import { ThresholdChart } from './ThresholdChart';
 
 export const P: React.FC<{ children: React.ReactNode }> = ({ children }) => <p className="max-w-prose">{children}</p>;
@@ -325,6 +334,14 @@ const OcrResults: React.FC = () => (
   </>
 );
 
+const phoneSteps: MethodStep[] = [
+  { title: 'Take a photo', detail: 'The user photographs the wound with a phone.', by: 'person' },
+  { title: 'Send', detail: 'The mobile app sends the image to the AI model.', by: 'machine' },
+  { title: 'Classify', detail: 'The model finds the type of wound and measures its size.', by: 'machine' },
+  { title: 'Dispense', detail: 'A microcontroller turns the motors that release the ointment and bandage.', by: 'machine' },
+  { title: 'Treat', detail: 'The user follows the steps on the screen.', by: 'person' },
+];
+
 const FirstAidResults: React.FC = () => (
   <>
     <P>
@@ -334,10 +351,192 @@ const FirstAidResults: React.FC = () => (
     <Figure n={2} caption="Concept render of the box: the six-bay carousel, the screen with dressing steps, the close-up camera with its ring light, and the tray where supplies drop. Not a photo of the prototype.">
       <Screen src={firstAid} width={1200} height={900} className="max-w-3xl" alt="White wall-mounted first aid box with a round supply carousel, a screen, a camera and a delivery tray." />
     </Figure>
+    <h3 className="title-md mt-12">From a phone photo to the right dressing</h3>
+    <div className="mt-3">
+      <P>
+        The photo can also come from our mobile app. The design uses the type of wound to choose the ointment and its
+        size to choose the bandage. We have no test results to report for the size measurement yet.
+      </P>
+    </div>
+    <Figure n={3} caption="A phone photo gives the type and size of the wound, and the box releases the matching ointment and bandage. Concept illustration with sample values. For minor wounds only.">
+      <Screen src={firstAidFlow} width={2000} height={635} alt="A phone showing an outlined wound labelled abrasion, 32 by 14 mm, then the first aid box, then antiseptic ointment and a medium bandage." />
+    </Figure>
+    <Figure n={4} caption="The same sequence step by step, from the person who is hurt back to their treatment.">
+      <Workflow steps={phoneSteps} />
+    </Figure>
+  </>
+);
+
+/* ── Hazri ──────────────────────────────────────────────────────────── */
+
+const checks = [
+  ['Session PIN', 'The student has the code shown in class', 'It can be shared, so it expires within minutes'],
+  ['Location', 'The phone is near the classroom', 'It is often weak indoors, and can be faked'],
+  ['Bluetooth', 'The phone is within range of the room’s beacon or the teacher’s phone', 'It shows the phone is there, not who holds it'],
+  ['Live face', 'The right person is holding the phone', 'It doesn’t show where they are'],
+];
+
+const HazriResults: React.FC = () => (
+  <>
+    <P>
+      Hazri is released and works from check-in to record. We have not published field error rates, so we don’t quote an
+      accuracy figure.
+    </P>
+    <Figure n={2} caption="Four screens from the student app. In the last one, the phone had no usable GPS signal, so location is shown as not verified. Names and the class are hidden.">
+      <HazriPhones />
+    </Figure>
+    <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="What each check shows">
+      <table className="data-table">
+        <caption className="mb-2 text-left font-medium">What each check shows, and why one is not enough</caption>
+        <thead>
+          <tr>
+            <th scope="col">Check</th>
+            <th scope="col">What it shows</th>
+            <th scope="col">Its weakness alone</th>
+          </tr>
+        </thead>
+        <tbody>
+          {checks.map(([name, shows, weakness]) => (
+            <tr key={name}>
+              <th scope="row" className="whitespace-nowrap">{name}</th>
+              <td>{shows}</td>
+              <td className="text-slate">{weakness}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p className="mt-8 max-w-prose">
+      Hazri runs on phones people already carry. For a fixed camera at an entrance, see{' '}
+      <a href="#/projects/face-recognition" className="link">
+        Mass face recognition
+      </a>
+      .
+    </p>
+  </>
+);
+
+/* ── Language AI ────────────────────────────────────────────────────── */
+
+const HistoResults: React.FC = () => (
+  <>
+    <P>
+      We have no measured results to report yet. The example below shows the idea: once facts are linked, a question
+      about one event can lead to the people and places connected to it.
+    </P>
+    <Figure n={2} caption="A small knowledge graph around one event. The large white circle is the event, rings are places and grey circles are people. Illustration, not a screenshot.">
+      <div className="overflow-hidden rounded">
+        <KnowledgeGraph alt="Uprising of 1857 linked to Jhansi, Kanpur, Delhi and Lucknow, and to Rani Lakshmibai, Nana Sahib and Bahadur Shah Zafar." />
+      </div>
+    </Figure>
+  </>
+);
+
+const scores: [string, string, number, string][] = [
+  ['Guessing', '50%', 50, 'bg-slate/50'],
+  ['Comparing meaning only', '71%', 71, 'bg-machine/60'],
+  ['Our full system', '75%', 75, 'bg-machine'],
+  ['People', 'about 78%', 78, 'bg-person'],
+];
+
+const StoryResults: React.FC = () => (
+  <>
+    <P>
+      SemEval is a series of shared challenges where research teams test their systems on the same hidden data. Our system
+      ranked third of 47 in the narrative similarity task, about three points below the score people reach.
+    </P>
+    <Figure n={2} caption="Share of correct answers. Each question has two options, so guessing would give 50%.">
+      <ul className="space-y-4 rounded bg-white p-4 sm:p-6">
+        {scores.map(([label, value, width, colour]) => (
+          <li key={label}>
+            <div className="flex justify-between gap-4">
+              <span>{label}</span>
+              <span className="font-semibold">{value}</span>
+            </div>
+            <div className="mt-1.5 h-3 bg-silver" aria-hidden>
+              <div className={`h-3 rounded-r ${colour}`} style={{ width: `${width}%` }} />
+            </div>
+          </li>
+        ))}
+      </ul>
+    </Figure>
+    <P>
+      The questions were chosen to be hard. Each one was kept only if two commercial language models disagreed on the
+      answer.
+    </P>
+  </>
+);
+
+/* ── Steel scrap ────────────────────────────────────────────────────── */
+
+// The same colours as the boxes in the pictures.
+const groups = [
+  ['#7CC0EE', 'Ferrous scrap'],
+  ['#F0B45E', 'Non-ferrous metal'],
+  ['#FF8FA3', 'Non-metal waste'],
+];
+
+const views = [
+  {
+    src: scrapTop1,
+    title: 'Top camera: mixed scrap',
+    counts: [12, 2, 5],
+    text: 'The overhead camera sees the full width of the belt. The model identified 19 objects in this frame. Each one is marked with its name and a confidence score.',
+    alt: 'Belt seen from above, with boxes around plates, pipes, gears, rebar, a can, a copper bar, bottles, tyres and wood.',
+  },
+  {
+    src: scrapTop2,
+    title: 'Top camera: separating metals from waste',
+    counts: [10, 5, 5],
+    text: 'A second batch of 20 objects, with copper and aluminium mixed in with the steel. The model separates them from the steel, and from plastic, rubber and wood.',
+    alt: 'A second batch from above, with three copper bars and two aluminium cans among steel parts, bottles, a tyre and wood.',
+  },
+  {
+    src: scrapLeft,
+    title: 'Left camera: side view',
+    counts: [11, 2, 5],
+    text: 'An angled view shows height and shape, which are harder to judge from above. The model identified 18 objects here, including several that partly hide one another.',
+    alt: 'Belt seen from the side at an angle, with boxes around overlapping steel parts, a copper coil, a can, bottles, tyres and wood.',
+  },
+  {
+    src: scrapInline,
+    title: 'Inline camera: view along the belt',
+    counts: [9, 1, 5],
+    text: 'This is the same batch as the left camera from another direction, with 15 objects identified. Three items the left camera sees are outside this view, which is why more than one camera helps.',
+    alt: 'Belt seen along its length, with boxes around steel parts, a can, bottles, tyres and wood.',
+  },
+];
+
+const ScrapResults: React.FC = () => (
+  <>
+    <P>
+      We ran the model on simulated scenes from three camera positions. The boxes, names and scores below are its own
+      output. We have not measured its accuracy on real scrap yet.
+    </P>
+    {views.map((v, i) => (
+      <div key={v.src} className="mt-12">
+        <h3 className="title-md">{v.title}</h3>
+        <ul className="mt-2 flex flex-wrap gap-x-6 gap-y-1 text-[0.9375rem]">
+          {groups.map(([colour, name], g) => (
+            <li key={name} className="flex items-center gap-2">
+              <span aria-hidden className="size-3" style={{ background: colour }} />
+              {name} <span className="font-semibold">{v.counts[g]}</span>
+            </li>
+          ))}
+        </ul>
+        <Figure n={i + 2} caption={v.text}>
+          <Screen src={v.src} width={1800} height={1012} alt={v.alt} />
+        </Figure>
+      </div>
+    ))}
   </>
 );
 
 export const projectResults: Record<string, React.FC> = {
+  'scrap-detection': ScrapResults,
+  hazri: HazriResults,
+  'histo-ai': HistoResults,
+  'story-similarity': StoryResults,
   'package-dimensions': PackageResults,
   'face-recognition': FaceResults,
   'garura-ai': GaruraResults,

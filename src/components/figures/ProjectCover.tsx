@@ -1,9 +1,13 @@
 import React from 'react';
 import { FaceScene } from './FaceScene';
 import { DepthSplit } from './DepthSeam';
+import { HazriCover } from './HazriPhones';
+import { KnowledgeGraph } from './KnowledgeGraph';
+import { RankDots } from './RankDots';
 import density from '../../images/projects/garura-density.webp';
 import reader from '../../images/projects/reader-desk.webp';
 import methane from '../../images/projects/methane-map.webp';
+import scrap from '../../images/projects/scrap-top-1.webp';
 import firstAid from '../../images/projects/first-aid-box.webp';
 
 const Photo: React.FC<{ src: string; className?: string }> = ({ src, className = '' }) => (
@@ -11,12 +15,16 @@ const Photo: React.FC<{ src: string; className?: string }> = ({ src, className =
 );
 
 const covers: Record<string, React.ReactNode> = {
+  hazri: <HazriCover />,
   'face-recognition': <FaceScene fill split />,
   'garura-ai': <Photo src={density} className="object-left" />,
   'package-dimensions': <DepthSplit />,
   'hospital-ocr': <Photo src={reader} />,
   'methane-monitoring': <Photo src={methane} />,
+  'scrap-detection': <Photo src={scrap} />,
   'first-aid-box': <Photo src={firstAid} />,
+  'histo-ai': <KnowledgeGraph />,
+  'story-similarity': <RankDots />,
 };
 
 /** Decorative: the project title next to it carries the meaning. */

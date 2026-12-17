@@ -6,8 +6,8 @@
  * document. If there is no measured result yet, say so in `finding`.
  */
 
-export type AreaId = 'healthcare' | 'biosensing' | 'computer-vision' | 'smart-environments';
-export type Stage = 'Design' | 'Experiment' | 'Prototype';
+export type AreaId = 'healthcare' | 'biosensing' | 'computer-vision' | 'smart-environments' | 'language-ai';
+export type Stage = 'Design' | 'Experiment' | 'Prototype' | 'Released';
 export type Actor = 'machine' | 'person';
 
 export interface MethodStep {
@@ -32,7 +32,8 @@ export interface Project {
   summary: string;
   /** A project can belong to more than one research area. The first is its main one. */
   areas: AreaId[];
-  stage: Stage;
+  /** Leave out while the work is too early to place on the scale. It is then shown as ongoing research. */
+  stage?: Stage;
   stageNote: string;
   /** The one-line result shown in lists. */
   finding: string;
@@ -44,19 +45,22 @@ export interface Project {
   method: MethodStep[];
   contributions: string[];
   limits: string[];
+  /** Leave empty if no next step is planned. */
   next: string[];
   data: string[];
   publications: Publication[];
   imageCredit?: string;
+  link?: { label: string; url: string };
 }
 
 const allStages: { name: Stage; meaning: string }[] = [
   { name: 'Design', meaning: 'Defined and checked on paper or in the lab. The device is still being built.' },
   { name: 'Experiment', meaning: 'Tested at small scale to learn whether the method works.' },
   { name: 'Prototype', meaning: 'Works end to end. Not yet validated for everyday use.' },
+  { name: 'Released', meaning: 'Available to the people it was made for.' },
 ];
 
-/** In order, from idea to working system. */
+/** In order, from idea to a system people can use. */
 export const stageNames = allStages.map((s) => s.name);
 
 const allAreas: { id: AreaId; name: string; description: string }[] = [
@@ -80,9 +84,65 @@ const allAreas: { id: AreaId; name: string; description: string }[] = [
     name: 'Biosensing',
     description: 'Sensor hardware and signal processing that turn biological signals into reliable data.',
   },
+  {
+    id: 'language-ai',
+    name: 'Language AI',
+    description: 'Models that read, connect and draft text, with sources a person can check.',
+  },
 ];
 
 const allProjects: Project[] = [
+  {
+    id: 'hazri',
+    title: 'Hazri',
+    summary:
+      'Class attendance for universities. Students check in from their own phone, and four checks help confirm they are in the room.',
+    areas: ['computer-vision', 'smart-environments'],
+    stage: 'Released',
+    stageNote: 'On Google Play, for institutions that use it',
+    finding: 'Combines four checks in one record. No field error rates to report yet.',
+    facts: [
+      { label: 'Input', value: 'Session PIN, location, classroom Bluetooth and a live selfie' },
+      { label: 'Output', value: 'An attendance record that shows how it was verified' },
+      { label: 'Time to check in', value: 'About a minute' },
+      { label: 'Hardware', value: 'Students’ own phones, with a low-cost Bluetooth beacon or the teacher’s phone' },
+    ],
+    problem:
+      'Roll calls are slow, and a single check is easy to cheat. A PIN can be shared, a location can be faked, and a fingerprint scanner makes everyone queue.',
+    approach:
+      'Hazri combines a short-lived PIN, location, classroom Bluetooth and a live face check. Each record shows how the student was verified, and any check that could not be completed.',
+    objectives: [
+      'Make it hard for one student to check in for another.',
+      'Keep check-in short, with no queue and no shared scanner.',
+      'Give students and teachers a record they can both inspect.',
+    ],
+    methodIntro: 'No single check decides. Each one covers a weakness in the others.',
+    method: [
+      { title: 'Start', detail: 'The teacher opens a session and shows a six-digit PIN.', by: 'person' },
+      { title: 'Locate', detail: 'The app checks location and the classroom’s Bluetooth signal.', by: 'machine' },
+      { title: 'Check the face', detail: 'It confirms a live person and matches the selfie.', by: 'machine' },
+      { title: 'Record', detail: 'It saves the mark together with its evidence.', by: 'machine' },
+      { title: 'Correct', detail: 'Teachers can mark a student by hand, with a reason.', by: 'person' },
+    ],
+    contributions: [
+      'Four separate checks joined in one attendance record.',
+      'A record that shows a check was missed instead of hiding it.',
+    ],
+    limits: [
+      'We have not published how often it wrongly accepts or rejects a student.',
+      'Location is often unreliable indoors. The app then marks it as not verified and relies on the other checks.',
+      'It needs a smartphone, so teachers can also mark attendance by hand.',
+    ],
+    next: ['Measure in field trials how often it wrongly accepts or rejects a student.'],
+    data: [
+      'The app uses its sensors only while a student is checking in, and doesn’t track location in the background.',
+      'Camera frames are checked on the phone. Only one accepted photo is used for the match.',
+      'Names and the class are hidden in the screens on this page.',
+    ],
+    publications: [],
+    link: { label: 'Visit the Hazri website', url: 'https://hazri.org/landing' },
+    imageCredit: 'Screens from the student app. Names and the class are hidden.',
+  },
   {
     id: 'face-recognition',
     title: 'Mass face recognition',
@@ -193,51 +253,85 @@ const allProjects: Project[] = [
     imageCredit: 'Demonstration on public broadcast footage of the 2021 Haridwar Kumbh.',
   },
   {
-    id: 'package-dimensions',
-    title: 'Package dimensions from one photo',
-    summary: 'Estimates the length and height of a box from a single phone photo, without a ruler or marker.',
+    id: 'scrap-detection',
+    title: 'Steel scrap detection',
+    summary: 'Identifies objects on a scrap conveyor and separates steel from other metals and waste.',
     areas: ['computer-vision'],
     stage: 'Experiment',
-    stageNote: 'One box, two viewpoints, three distances',
-    finding: 'Errors of 2 to 27 cm on a 71 × 43 cm box. Not accurate enough to use yet.',
+    stageNote: 'Run on simulated conveyor scenes',
+    finding: 'Marked 15 to 20 objects in each of four simulated views. No accuracy figure on real scrap yet.',
     facts: [
-      { label: 'Input', value: 'One 12 MP photo from a Redmi Note 6 Pro' },
-      { label: 'Output', value: 'Length and height in centimetres' },
-      { label: 'Model', value: 'ML-Depth-Pro, about 7 GB of GPU memory' },
-      { label: 'Tested at', value: '130, 160 and 190 cm from the camera' },
+      { label: 'Input', value: 'Images from cameras above, beside and along the belt' },
+      { label: 'Output', value: 'Each object’s name, group and confidence score' },
+      { label: 'Groups', value: 'Ferrous scrap, non-ferrous metal and non-metal waste' },
+      { label: 'Objects', value: '13 kinds in these scenes, from rebar and pipe to copper and tyres' },
     ],
     problem:
-      'Couriers and warehouses need package sizes, but measuring by hand is slow and dedicated scanners are expensive.',
+      'Copper, aluminium, plastic and rubber can arrive mixed in with steel scrap. Removing them before melting helps protect steel quality.',
     approach:
-      'We tested whether a depth model can recover real size from one ordinary photo. It estimates how far away each pixel is, and we measure between the corners of the box.',
+      'Cameras look at the belt from above, from the side and along its length. A detection model marks each object with its name, its group and a confidence score.',
     objectives: [
-      'Find out whether one photo is enough to measure a box.',
-      'Compare a front view with a view from above.',
-      'See how the error changes with distance.',
+      'Identify each object on the belt, not only the metal.',
+      'Separate ferrous scrap from non-ferrous metal and non-metal waste.',
+      'Use more than one view, so an item hidden from one camera can be seen by another.',
     ],
-    methodIntro: 'We photographed one 71 × 43 cm box from two viewpoints at three distances: six measurements in all.',
+    methodIntro: 'The same steps run on the image from each camera.',
     method: [
-      { title: 'Photograph', detail: 'One colour photo, with no marker or reference object in view.', by: 'person' },
-      { title: 'Estimate depth', detail: 'ML-Depth-Pro predicts the distance to every pixel.', by: 'machine' },
-      { title: 'Mark corners', detail: 'The corners of the box are selected on the depth map.', by: 'person' },
-      { title: 'Measure', detail: 'The distance between corners gives length and height.', by: 'machine' },
+      { title: 'Capture', detail: 'Cameras view the belt from three directions.', by: 'machine' },
+      { title: 'Detect', detail: 'The model draws a box around each object.', by: 'machine' },
+      { title: 'Name', detail: 'It names the object and gives a confidence score.', by: 'machine' },
+      { title: 'Group', detail: 'Objects are counted as ferrous, non-ferrous or non-metal.', by: 'machine' },
     ],
-    contributions: [
-      'A direct comparison of predicted and true size across viewpoint and distance.',
-      'A clear account of where single-photo depth breaks down.',
-    ],
+    contributions: ['One model that handles steel, other metals and waste from several camera angles.'],
     limits: [
-      'We tested one box, so these results don’t describe other shapes or sizes.',
-      'Edges are unreliable where the box and the floor are at a similar depth.',
-      'The result changes with the points that are selected.',
+      'The scenes are simulated. Real scrap is dirtier, more crowded and more varied.',
+      'A confidence score shows how sure the model is, not how often it is right.',
+      'We have no accuracy figure on real scrap to report yet.',
     ],
-    next: [
-      'Calibrate the scene with an object of known size.',
-      'Combine several photos from different viewpoints.',
-      'Refine the depth map along the edges of the box.',
-    ],
-    data: ['The test set is six photos of one box. It contains no people. Contact us if you would like to see it.'],
+    next: ['Test on footage from a working scrap line, and count what the model finds, misses and mislabels.'],
+    data: ['The images show simulated scenes. The boxes, names and scores are the output of our trained model.'],
     publications: [],
+    imageCredit: 'Simulated conveyor scene. Boxes, names and scores are the model’s output.',
+  },
+  {
+    id: 'first-aid-box',
+    title: 'AI First Aid Box',
+    summary: 'A first aid station that photographs a wound, identifies its type and dispenses the matching supplies.',
+    areas: ['healthcare', 'computer-vision'],
+    stage: 'Prototype',
+    stageNote: 'Working prototype linking the camera, the model and the dispenser',
+    finding: 'Camera, classifier and dispenser work together. No trial results to report yet.',
+    facts: [
+      { label: 'Input', value: 'Close-up photo of a wound' },
+      { label: 'Output', value: 'Dressing or antiseptic, with on-screen guidance' },
+      { label: 'Wound types', value: 'Abrasion, thermal burn, linear laceration, puncture' },
+      { label: 'Hardware', value: 'Polarised close-up camera, six-bay motorised carousel' },
+    ],
+    problem:
+      'When someone is hurt at work or at school, the people nearby often don’t know which dressing to use, and they have to decide under stress.',
+    approach:
+      'We put a camera, an on-device model and a motorised dispenser in one box. It looks at the wound, classifies it and turns a carousel to the right supplies.',
+    objectives: [
+      'Identify common minor wounds from a single close-up image.',
+      'Dispense the matching sterile supplies without the user having to choose.',
+      'Show clear dressing steps straight after dispensing.',
+    ],
+    methodIntro: 'The whole sequence runs inside the box, from the photo to the dispensed supplies.',
+    method: [
+      { title: 'Photograph', detail: 'A polarised close-up camera takes a glare-free image of the wound.', by: 'machine' },
+      { title: 'Classify', detail: 'An on-device model outlines the wound and identifies its type.', by: 'machine' },
+      { title: 'Dispense', detail: 'A motorised carousel turns to the matching supplies and releases them.', by: 'machine' },
+      { title: 'Apply', detail: 'The user follows the on-screen steps to dress the wound.', by: 'person' },
+    ],
+    contributions: ['One working device that joins optics, wound classification and mechanical dispensing.'],
+    limits: [
+      'We have no classification accuracy or user trial results to report yet.',
+      'It is meant for minor wounds and does not replace medical care.',
+    ],
+    next: ['Measure classification accuracy on a labelled set of wound images.', 'Test the box with first aiders.'],
+    data: ['Wound images are sensitive health data. We don’t publish any on this site.'],
+    publications: [],
+    imageCredit: 'Concept render, not a photo of the prototype.',
   },
   {
     id: 'hospital-ocr',
@@ -324,44 +418,177 @@ const allProjects: Project[] = [
     imageCredit: 'Base map © OpenStreetMap contributors.',
   },
   {
-    id: 'first-aid-box',
-    title: 'AI First Aid Box',
-    summary: 'A first aid station that photographs a wound, identifies its type and dispenses the matching supplies.',
-    areas: ['healthcare', 'computer-vision'],
-    stage: 'Prototype',
-    stageNote: 'Working prototype linking the camera, the model and the dispenser',
-    finding: 'Camera, classifier and dispenser work together. No trial results to report yet.',
+    id: 'package-dimensions',
+    title: 'Package dimensions from one photo',
+    summary: 'Estimates the length and height of a box from a single phone photo, without a ruler or marker.',
+    areas: ['computer-vision'],
+    stage: 'Experiment',
+    stageNote: 'One box, two viewpoints, three distances',
+    finding: 'Errors of 2 to 27 cm on a 71 × 43 cm box. Not accurate enough to use yet.',
     facts: [
-      { label: 'Input', value: 'Close-up photo of a wound' },
-      { label: 'Output', value: 'Dressing or antiseptic, with on-screen guidance' },
-      { label: 'Wound types', value: 'Abrasion, thermal burn, linear laceration, puncture' },
-      { label: 'Hardware', value: 'Polarised close-up camera, six-bay motorised carousel' },
+      { label: 'Input', value: 'One 12 MP photo from a Redmi Note 6 Pro' },
+      { label: 'Output', value: 'Length and height in centimetres' },
+      { label: 'Model', value: 'ML-Depth-Pro, about 7 GB of GPU memory' },
+      { label: 'Tested at', value: '130, 160 and 190 cm from the camera' },
     ],
     problem:
-      'When someone is hurt at work or at school, the people nearby often don’t know which dressing to use, and they have to decide under stress.',
+      'Couriers and warehouses need package sizes, but measuring by hand is slow and dedicated scanners are expensive.',
     approach:
-      'We put a camera, an on-device model and a motorised dispenser in one box. It looks at the wound, classifies it and turns a carousel to the right supplies.',
+      'We tested whether a depth model can recover real size from one ordinary photo. It estimates how far away each pixel is, and we measure between the corners of the box.',
     objectives: [
-      'Identify common minor wounds from a single close-up image.',
-      'Dispense the matching sterile supplies without the user having to choose.',
-      'Show clear dressing steps straight after dispensing.',
+      'Find out whether one photo is enough to measure a box.',
+      'Compare a front view with a view from above.',
+      'See how the error changes with distance.',
     ],
-    methodIntro: 'The whole sequence runs inside the box, from the photo to the dispensed supplies.',
+    methodIntro: 'We photographed one 71 × 43 cm box from two viewpoints at three distances: six measurements in all.',
     method: [
-      { title: 'Photograph', detail: 'A polarised close-up camera takes a glare-free image of the wound.', by: 'machine' },
-      { title: 'Classify', detail: 'An on-device model outlines the wound and identifies its type.', by: 'machine' },
-      { title: 'Dispense', detail: 'A motorised carousel turns to the matching supplies and releases them.', by: 'machine' },
-      { title: 'Apply', detail: 'The user follows the on-screen steps to dress the wound.', by: 'person' },
+      { title: 'Photograph', detail: 'One colour photo, with no marker or reference object in view.', by: 'person' },
+      { title: 'Estimate depth', detail: 'ML-Depth-Pro predicts the distance to every pixel.', by: 'machine' },
+      { title: 'Mark corners', detail: 'The corners of the box are selected on the depth map.', by: 'person' },
+      { title: 'Measure', detail: 'The distance between corners gives length and height.', by: 'machine' },
     ],
-    contributions: ['One working device that joins optics, wound classification and mechanical dispensing.'],
+    contributions: [
+      'A direct comparison of predicted and true size across viewpoint and distance.',
+      'A clear account of where single-photo depth breaks down.',
+    ],
     limits: [
-      'We have no classification accuracy or user trial results to report yet.',
-      'It is meant for minor wounds and does not replace medical care.',
+      'We tested one box, so these results don’t describe other shapes or sizes.',
+      'Edges are unreliable where the box and the floor are at a similar depth.',
+      'The result changes with the points that are selected.',
     ],
-    next: ['Measure classification accuracy on a labelled set of wound images.', 'Test the box with first aiders.'],
-    data: ['Wound images are sensitive health data. We don’t publish any on this site.'],
+    next: [
+      'Calibrate the scene with an object of known size.',
+      'Combine several photos from different viewpoints.',
+      'Refine the depth map along the edges of the box.',
+    ],
+    data: ['The test set is six photos of one box. It contains no people. Contact us if you would like to see it.'],
     publications: [],
-    imageCredit: 'Concept render, not a photo of the prototype.',
+  },
+  {
+    id: 'histo-ai',
+    title: 'HistoAI',
+    summary: 'Turns history books and archives into a knowledge base that people can question in plain language.',
+    areas: ['language-ai'],
+    stageNote: 'No accuracy results to report yet',
+    finding: 'In development. We have not measured how often its answers are correct.',
+    facts: [
+      { label: 'Input', value: 'History books, archives and other unstructured documents' },
+      { label: 'Output', value: 'Answers in plain language, with a reference to the source' },
+      { label: 'Method', value: 'A large language model (LLM) with a knowledge graph' },
+      { label: 'For', value: 'Writers, historians and researchers' },
+    ],
+    problem:
+      'Historical facts are scattered across thousands of books and archives. Keyword search finds words, but misses how people, places and events connect.',
+    approach:
+      'HistoAI reads the sources, links what it finds in a knowledge graph and answers questions with a reference to the original text.',
+    objectives: [
+      'Search by meaning, not only by keyword.',
+      'Connect people, places, events and dates across sources.',
+      'Show where every answer came from, so it can be checked.',
+    ],
+    methodIntro: 'The system finds and connects. A researcher checks the source.',
+    method: [
+      { title: 'Extract', detail: 'Find people, places, dates and events in the text.', by: 'machine' },
+      { title: 'Connect', detail: 'Link them in a knowledge graph.', by: 'machine' },
+      { title: 'Answer', detail: 'Reply to a question and cite the source.', by: 'machine' },
+      { title: 'Check', detail: 'A researcher follows the reference to the original.', by: 'person' },
+    ],
+    contributions: ['One way to search many historical sources and follow the links between them.'],
+    limits: [
+      'We have no accuracy results to report yet.',
+      'Language models can be wrong, so an answer should always be checked against its source.',
+    ],
+    next: ['Measure how often answers and their references are correct, on a set of questions with known answers.'],
+    data: ['The graph on this page is an illustration, not a screenshot of the system.'],
+    publications: [],
+    imageCredit: 'Illustration of a knowledge graph, not a screenshot.',
+  },
+  {
+    id: 'story-similarity',
+    title: 'Comparing stories by meaning',
+    summary: 'Decides which of two stories is closer to a third. It ranked third of 47 systems in an international challenge.',
+    areas: ['language-ai'],
+    stage: 'Experiment',
+    stageNote: 'Entered in SemEval 2026, narrative similarity task',
+    finding: 'Third of 47 systems, with 75% of answers correct. People reach about 78%.',
+    facts: [
+      { label: 'Input', value: 'Three short plot summaries: one reference and two candidates' },
+      { label: 'Output', value: 'The candidate that is closer to the reference' },
+      { label: 'Compared on', value: 'Theme, course of events and outcome' },
+      { label: 'Challenge', value: 'SemEval 2026, Task 4, Track A' },
+    ],
+    problem:
+      'Two stories can share almost no words and still be the same story. Software that compares wording misses this.',
+    approach:
+      'We combine models that compare the meaning of whole texts with language models that judge theme, events and outcome. The final answer is a majority vote.',
+    objectives: [
+      'Compare stories by what happens in them, not by their wording.',
+      'Test the method on the same hidden data as other research teams.',
+    ],
+    methodIntro: 'Several models answer separately. The vote only includes models that make different mistakes.',
+    method: [
+      { title: 'Compare meaning', detail: 'Turn each story into numbers that capture its meaning, and compare them.', by: 'machine' },
+      { title: 'Ask language models', detail: 'Judge theme, events and outcome, with a few worked examples.', by: 'machine' },
+      { title: 'Select', detail: 'Keep models that beat the baseline and make different mistakes.', by: 'machine' },
+      { title: 'Vote', detail: 'Combine the models by majority vote.', by: 'machine' },
+    ],
+    contributions: ['Choosing models by how differently they fail, not by accuracy alone.'],
+    limits: [
+      'The result covers one task with short plot summaries. Longer texts and other subjects are not tested.',
+      'One answer in four was wrong.',
+      'People often disagree on this task too, so some questions have no clear answer.',
+    ],
+    next: [],
+    data: ['The stories are short plot summaries from Wikipedia, supplied by the organisers. Systems were ranked on test data that teams could not see.'],
+    publications: [],
+    imageCredit: 'Each circle is one ranked system. Ours is filled.',
+  },
+];
+
+/** Language AI projects that are still early. They have a short entry on the projects page, not a page of their own. */
+export interface Brief {
+  id: string;
+  title: string;
+  field: string;
+  summary: string;
+  problem: string;
+  users: string;
+}
+
+export const briefs: Brief[] = [
+  {
+    id: 'innopat-ai',
+    title: 'InnoPat-AI',
+    field: 'Intellectual property',
+    summary: 'Automates patent drafting from end to end.',
+    problem: 'Drafting a patent is slow, repetitive and costly, so some inventions are never filed.',
+    users: 'Companies, startups, researchers and law firms',
+  },
+  {
+    id: 'law-ai',
+    title: 'Law AI',
+    field: 'Legal',
+    summary: 'Helps users understand the law, research it, fill in forms and draft documents.',
+    problem: 'Many people don’t know which legal procedure applies to them or how to prepare the papers.',
+    users: 'The public, lawyers and legal staff',
+  },
+  {
+    id: 'aura',
+    title: 'AURA',
+    field: 'Accounting',
+    summary:
+      'Reads bank and ride-sharing statements, sorts transactions by quarter and prepares figures for Business Activity Statements.',
+    problem: 'Statements arrive in many formats, and each transaction is typed in and sorted by hand.',
+    users: 'Accounting agencies in Australia',
+  },
+  {
+    id: 'astrology-platform',
+    title: 'Astrology platform',
+    field: 'Consumer services',
+    summary:
+      'Brings Kundali, match making, horoscope and numerology reports into one system, with an API for developers.',
+    problem: 'Traditional Vedic astrology services are spread across separate tools.',
+    users: 'Service providers and developers',
   },
 ];
 

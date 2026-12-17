@@ -54,7 +54,7 @@ export const HeroSection: React.FC = () => {
         </h1>
         <div className="mt-7 grid gap-x-16 gap-y-7 lg:grid-cols-[1fr_auto] lg:items-end">
           <p className="max-w-[46rem] text-lg leading-relaxed text-fog">
-            Generx Solutions is an AI and sensing research company. We build vision systems that recognise people, help
+            Generx Solutions is an AI and sensing research company. We build systems that recognise people, help
             keep crowds safe, measure objects and read documents, and we show the evidence behind each one.
           </p>
           <div className="flex flex-wrap gap-3">

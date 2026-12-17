@@ -12,6 +12,11 @@ const gaps = [
 
 const fields = [
   {
+    name: 'Education',
+    body: 'Taking class attendance quickly, without one student answering for another.',
+    projectIds: ['hazri'],
+  },
+  {
     name: 'Public safety',
     body: 'Knowing who is present, where crowds are building and who needs help.',
     projectIds: ['face-recognition', 'garura-ai'],
@@ -20,6 +25,11 @@ const fields = [
     name: 'Healthcare and emergency response',
     body: 'Faster first aid, and records that staff can search and trust.',
     projectIds: ['first-aid-box', 'hospital-ocr'],
+  },
+  {
+    name: 'Steel and manufacturing',
+    body: 'Finding copper, plastic and other unwanted items in scrap before it is melted.',
+    projectIds: ['scrap-detection'],
   },
   {
     name: 'Environment',
@@ -31,28 +41,75 @@ const fields = [
     body: 'Testing whether an ordinary phone can replace a dedicated measuring device.',
     projectIds: ['package-dimensions'],
   },
+  {
+    name: 'Knowledge and professional work',
+    body: 'Finding, comparing and drafting text that takes people a long time by hand.',
+    projectIds: ['histo-ai', 'story-similarity'],
+  },
 ];
 
-const roadmap = [
+const capabilities = [
   {
-    phase: 'Phase 1',
-    title: 'Face recognition, live',
-    body: 'Move from recorded video to real-time use at a working entrance.',
+    title: 'Computer vision and AI',
+    body: 'Face recognition, object and scene understanding, measurement from images, visual monitoring and AI-assisted decisions.',
   },
   {
-    phase: 'Phase 2',
-    title: 'Connected foot health',
-    body: 'Build and pilot a system of connected sensors for monitoring foot health.',
+    title: 'Smart environments',
+    body: 'Sensor integration, connected monitoring, edge devices, environmental data capture and intelligent alerts.',
   },
   {
-    phase: 'Phase 3',
-    title: 'AI First Aid Box',
-    body: 'Develop the box further and validate it with the people who would use it.',
+    title: 'Healthcare and biomedical',
+    body: 'Digitising clinical documents, assistive devices, first aid systems and tools designed for human review.',
   },
   {
-    phase: 'Beyond',
-    title: 'Research across fields',
-    body: 'Make applied research in many fields the core of the company.',
+    title: 'Hardware and software',
+    body: 'End-to-end prototypes that join electronics, embedded firmware, software, data pipelines and automation.',
+  },
+];
+
+const sectors = [
+  {
+    title: 'Public safety and internal security',
+    body: 'Crowd observation, situational awareness, identity checks and operational monitoring.',
+  },
+  {
+    title: 'Health, hospitals and biomedical',
+    body: 'Medical document workflows, assistive devices, first aid systems and health sensing.',
+  },
+  {
+    title: 'Defence and strategic systems',
+    body: 'Custom sensing, edge intelligence, image analysis, rugged prototypes and mission-specific engineering studies.',
+  },
+  {
+    title: 'Steel, industry and manufacturing',
+    body: 'Visual inspection, process monitoring, automated measurement, worker safety and environmental monitoring.',
+  },
+  {
+    title: 'Environment and natural resources',
+    body: 'Satellite data analysis, methane mapping, sensor networks and regional monitoring dashboards.',
+  },
+  {
+    title: 'Logistics and infrastructure',
+    body: 'Package measurement, asset visibility, automated inspection and operational data systems.',
+  },
+];
+
+const ways = [
+  {
+    title: 'Research partnership',
+    body: 'Define the problem together, with research questions, measurable outcomes and a work plan.',
+  },
+  {
+    title: 'Pilot project',
+    body: 'Adapt an existing prototype to a controlled site or dataset, then evaluate it against agreed performance and safety criteria.',
+  },
+  {
+    title: 'Custom R&D',
+    body: 'Develop a new system around a specific need, from feasibility study and architecture to prototype, integration and testing.',
+  },
+  {
+    title: 'Technology transfer',
+    body: 'Prepare technical documents, a demonstration, training and a handover plan, where the project allows.',
   },
 ];
 
@@ -174,29 +231,66 @@ export const AboutPage: React.FC = () => (
       </div>
     </section>
 
-    <section aria-labelledby="roadmap-title" className="on-night section bg-night text-white">
+    <section aria-labelledby="capability-title" className="section bg-white">
       <div className="page">
-        <h2 id="roadmap-title" className="title-lg">
-          Where we are going
+        <h2 id="capability-title" className="title-lg">
+          Research capability, applied to real needs
         </h2>
-        <ol className="mt-12 grid gap-x-8 md:grid-cols-4 md:gap-x-0">
-          {roadmap.map((r, i) => (
-            <li
-              key={r.phase}
-              className="relative border-l-2 border-white/25 pb-9 pl-7 last:pb-0 md:border-l-0 md:border-t-2 md:pb-0 md:pl-0 md:pr-8 md:pt-7"
-            >
-              <span
-                aria-hidden
-                className={`absolute -left-[0.5625rem] top-1 size-4 rounded-full border-2 border-white md:-top-[0.5625rem] md:left-0 ${
-                  i === 0 ? 'bg-white ring-4 ring-white/25' : 'bg-night'
-                }`}
-              />
-              <p className="text-[0.9375rem] text-fog">{r.phase}</p>
-              <h3 className="title-md mt-1.5">{r.title}</h3>
-              <p className="mt-2 text-fog">{r.body}</p>
+        <p className="lead mt-5">
+          We begin with the operational problem, study the environment and its constraints, then build and test a system
+          around the actual use.
+        </p>
+        <ul className="mt-12 grid gap-x-8 gap-y-9 sm:grid-cols-2 lg:grid-cols-4">
+          {capabilities.map((c) => (
+            <li key={c.title} className="border-t-2 border-ink pt-5">
+              <h3 className="title-md">{c.title}</h3>
+              <p className="mt-2 text-slate">{c.body}</p>
             </li>
           ))}
-        </ol>
+        </ul>
+        <h3 className="title-md mt-16 !text-2xl">Sectors where we can contribute</h3>
+        <ul className="mt-7 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+          {sectors.map((c) => (
+            <li key={c.title} className="border-t border-line pt-4">
+              <h4 className="title-md">{c.title}</h4>
+              <p className="mt-2 text-slate">{c.body}</p>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-9 text-[0.9375rem] text-slate">
+          These are areas for possible collaboration, not claims of completed deployments.
+        </p>
+      </div>
+    </section>
+
+    <section aria-labelledby="ways-title" className="on-night section bg-night text-white">
+      <div className="page grid gap-x-16 gap-y-12 lg:grid-cols-[1fr_1.25fr]">
+        <div>
+          <h2 id="ways-title" className="title-lg">
+            From prototype to institutional validation
+          </h2>
+          <p className="mt-5 max-w-prose text-lg leading-relaxed text-fog">
+            We welcome research, pilot and technology development projects with ministries, public sector organisations,
+            hospitals, universities, laboratories and industry.
+          </p>
+        </div>
+        <dl className="border-t border-white/25">
+          {ways.map((w) => (
+            <div key={w.title} className="grid gap-x-8 gap-y-1.5 border-b border-white/25 py-6 sm:grid-cols-[13rem_1fr]">
+              <dt className="title-md">{w.title}</dt>
+              <dd className="text-fog">{w.body}</dd>
+            </div>
+          ))}
+        </dl>
+        <div className="lg:col-span-2">
+          <h3 className="font-semibold">Performance and readiness</h3>
+          <p className="mt-2 max-w-[60rem] text-[0.9375rem] leading-relaxed text-fog">
+            Figures on this site apply only to the tests described. We do not claim certification, regulatory approval,
+            procurement eligibility, clinical performance or defence-grade qualification. Before operational use, each
+            project should agree its validation data, independent evaluation, privacy, security and safety requirements,
+            acceptance criteria and who is responsible for deployment.
+          </p>
+        </div>
       </div>
     </section>
 

@@ -1,8 +1,8 @@
 import React from 'react';
-import { areaNames, projects, stages } from '../data/projects';
+import { areaNames, briefs, projects, stages } from '../data/projects';
 import { ContactBand } from './ContactBand';
 import { ProjectCover } from './figures/ProjectCover';
-import { StageMark } from './StageMark';
+import { StageLabel, StageMark } from './StageMark';
 
 export const ProjectsPage: React.FC = () => (
   <>
@@ -29,7 +29,7 @@ export const ProjectsPage: React.FC = () => (
       </dl>
     </div>
 
-    <ul className="page pb-24">
+    <ul className="page pb-20">
       {projects.map((p) => (
         <li key={p.id} className="border-t border-line">
           <a
@@ -46,8 +46,7 @@ export const ProjectsPage: React.FC = () => (
               <dl className="mt-7 grid gap-x-8 gap-y-5 text-[0.9375rem] md:mt-auto md:pt-8 lg:grid-cols-2">
                 <div>
                   <dt className="flex items-center gap-2.5 font-semibold">
-                    <StageMark stage={p.stage} />
-                    {p.stage}
+                    <StageLabel stage={p.stage} />
                   </dt>
                   <dd className="mt-1 text-slate">{p.stageNote}</dd>
                 </div>
@@ -61,6 +60,31 @@ export const ProjectsPage: React.FC = () => (
         </li>
       ))}
     </ul>
+
+    <section aria-labelledby="language-title" className="section bg-white">
+      <div className="page">
+        <h2 id="language-title" className="title-lg">
+          More language AI projects
+        </h2>
+        <p className="lead mt-5">
+          These systems take on slow, repetitive work with text. All four are ongoing research, and we have no test
+          results to report yet.
+        </p>
+        <ul className="mt-12 grid gap-x-14 gap-y-12 md:grid-cols-2">
+          {briefs.map((b) => (
+            <li key={b.id} className="border-t-2 border-ink pt-5">
+              <h3 className="title-md !text-2xl">{b.title}</h3>
+              <p className="mt-1 text-[0.9375rem] font-medium text-slate">{b.field}</p>
+              <p className="mt-4 max-w-prose text-lg leading-relaxed">{b.summary}</p>
+              <p className="mt-3 max-w-prose text-slate">{b.problem}</p>
+              <p className="mt-3 text-[0.9375rem] text-slate">
+                <span className="font-semibold text-ink">For:</span> {b.users}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
 
     <ContactBand title="Want to test or study one of these?">
       We work with partners to adapt our prototypes and test them properly.

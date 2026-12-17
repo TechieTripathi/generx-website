@@ -23,7 +23,7 @@ const commitments = [
   },
   {
     title: 'Private data stays private',
-    body: 'We don’t publish identifiable faces, names or medical records. Our figures use totals or illustrations instead.',
+    body: 'We don’t publish anyone’s face, name or medical records without permission. Most of our figures use totals or illustrations.',
   },
 ];
 

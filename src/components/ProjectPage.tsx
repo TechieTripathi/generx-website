@@ -7,7 +7,7 @@ import { ProjectCover } from './figures/ProjectCover';
 import { projectResults } from './figures/results';
 import { ContactBand } from './ContactBand';
 import { FaceSeam } from './figures/FaceScene';
-import { StageMark } from './StageMark';
+import { StageLabel } from './StageMark';
 import { Workflow } from './Workflow';
 
 const sections = [
@@ -80,10 +80,16 @@ export const ProjectPage: React.FC<{ project: Project }> = ({ project: p }) => {
               </h1>
               <p className="mt-6 max-w-prose text-lg leading-relaxed text-fog sm:text-xl sm:leading-relaxed">{p.summary}</p>
               <p className="mt-7 flex flex-wrap items-center gap-x-3 gap-y-1">
-                <StageMark stage={p.stage} />
-                <span className="font-semibold">{p.stage}.</span>
+                <span className="flex items-center gap-x-3 font-semibold">
+                  <StageLabel stage={p.stage} />
+                </span>
                 <span className="text-fog">{p.stageNote}</span>
               </p>
+              {p.link && (
+                <a href={p.link.url} target="_blank" rel="noreferrer" className="btn btn-light mt-8">
+                  {p.link.label}
+                </a>
+              )}
             </div>
             <div>
               {p.id === 'face-recognition' ? (
@@ -120,7 +126,7 @@ export const ProjectPage: React.FC<{ project: Project }> = ({ project: p }) => {
                     active === s.id ? 'border-ink font-semibold text-ink' : 'border-line text-slate hover:text-ink'
                   }`}
                 >
-                  {s.id === 'data' ? dataTitle : s.label}
+                  {s.id === 'data' ? dataTitle : s.id === 'limits' && !p.next.length ? 'Limits' : s.label}
                 </a>
               </li>
             ))}
@@ -161,11 +167,15 @@ export const ProjectPage: React.FC<{ project: Project }> = ({ project: p }) => {
             <Results />
           </Section>
 
-          <Section id="limits" title="Limits and next steps">
+          <Section id="limits" title={p.next.length > 0 ? 'Limits and next steps' : 'Limits'}>
             <h3 className="title-md">What this doesn’t show</h3>
             <List items={p.limits} />
-            <h3 className="title-md mt-10">What comes next</h3>
-            <List items={p.next} />
+            {p.next.length > 0 && (
+              <>
+                <h3 className="title-md mt-10">What comes next</h3>
+                <List items={p.next} />
+              </>
+            )}
           </Section>
 
           <Section id="data" title={dataTitle}>
